@@ -6,7 +6,6 @@ import ferreteria.tienda.security.Identidad;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -71,12 +70,11 @@ public class ComentarioController {
         comentarioService.cambiarVisibilidad(id, request.visible());
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PatchMapping("/{id}/archivado")
     @SecurityRequirement(name = "bearerAuth")
-    public void eliminar(@PathVariable Long id,
-                         @RequestHeader(value = "Authorization", required = false) String authorization) {
+    public ComentarioResponse cambiarArchivado(@PathVariable Long id, @Valid @RequestBody ArchivadoRequest request,
+                                               @RequestHeader(value = "Authorization", required = false) String authorization) {
         adminTokenVerifier.requireAdmin(authorization);
-        comentarioService.eliminar(id);
+        return comentarioService.cambiarArchivadoAdmin(id, request.archivado());
     }
 }

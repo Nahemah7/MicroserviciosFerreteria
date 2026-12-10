@@ -33,6 +33,9 @@ public class Comentario {
     @Column(nullable = false)
     private boolean visible;
 
+    @Column(name = "archivado_admin", nullable = false)
+    private boolean archivadoAdmin;
+
     @Column(nullable = false)
     private Instant creadoEn;
     
@@ -59,10 +62,12 @@ public class Comentario {
     public String getCorreo() { return correo; }
     public String getComentario() { return comentario; }
     public boolean isVisible() { return visible; }
+    public boolean isArchivadoAdmin() { return archivadoAdmin; }
     public Instant getCreadoEn() { return creadoEn; }
     public String getUsuarioCorreo() { return usuarioCorreo; }
     public List<RespuestaContacto> getRespuestas() { return respuestas; }
     public void cambiarVisibilidad(boolean visible) { this.visible = visible; }
+    public void cambiarArchivadoAdmin(boolean archivado) { this.archivadoAdmin = archivado; }
     public void asociarUsuario(String correo) { this.usuarioCorreo = correo; }
     public void responder(String autor, String mensaje) {
         respuestas.add(new RespuestaContacto(this, autor, mensaje));

@@ -46,6 +46,7 @@ public class ComentarioService {
         } else if (contacto.getUsuarioCorreo() != null
                 && contacto.getUsuarioCorreo().equalsIgnoreCase(quien.correo())) {
             autor = RespuestaContacto.CLIENTE;
+            contacto.cambiarArchivadoAdmin(false);
         } else {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puedes responder este mensaje");
         }
@@ -62,10 +63,11 @@ public class ComentarioService {
     }
 
     @Transactional
-    public void eliminar(Long id) {
-        if (!comentarioRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Contacto no encontrado");
-        }
-        comentarioRepository.deleteById(id);
+    public ComentarioResponse cambiarArchivadoAdmin(Long id, boolean archivado) {
+        Comentario contacto = comentarioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contacto no encontrado"));
+        contacto.cambiarArchivadoAdmin(archivado);
+        return ComentarioResponse.desde(comentarioRepository.saveAndFlush(contacto));
     }
+
 }
