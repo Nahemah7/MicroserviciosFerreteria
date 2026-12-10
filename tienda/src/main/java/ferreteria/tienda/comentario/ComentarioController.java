@@ -1,8 +1,8 @@
 package ferreteria.tienda.comentario;
 
 import java.util.List;
-
 import ferreteria.tienda.security.AdminTokenVerifier;
+import ferreteria.tienda.security.Identidad;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -38,8 +38,28 @@ public class ComentarioController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ComentarioResponse crear(@Valid @RequestBody ComentarioRequest request) {
-        return comentarioService.crear(request);
+    @SecurityRequirement(name = "bearerAuth")
+    public ComentarioResponse crear(@Valid @RequestBody ComentarioRequest request,
+                                    @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Identidad quien = adminTokenVerifier.requireUsuario(authorization);
+        return comentarioService.crear(request, quien.correo());
+    }
+
+    @GetMapping("/mios")
+    @SecurityRequirement(name = "bearerAuth")
+    public List<ComentarioResponse> listarMios(
+            @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Identidad quien = adminTokenVerifier.requireUsuario(authorization);
+        return comentarioService.listarDeUsuario(quien.correo());
+    }
+
+    @PostMapping("/{id}/respuestas")
+    @ResponseStatus(HttpStatus.CREATED)
+    @SecurityRequirement(name = "bearerAuth")
+    public ComentarioResponse responder(@PathVariable Long id, @Valid @RequestBody RespuestaRequest request,
+                                        @RequestHeader(value = "Authorization", required = false) String authorization) {
+        Identidad quien = adminTokenVerifier.requireUsuario(authorization);
+        return comentarioService.responder(id, request.mensaje(), quien);
     }
 
     @PatchMapping("/{id}/visibilidad")
