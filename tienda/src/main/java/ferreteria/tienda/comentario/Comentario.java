@@ -1,12 +1,17 @@
 package ferreteria.tienda.comentario;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
 @Entity
@@ -30,6 +35,13 @@ public class Comentario {
 
     @Column(nullable = false)
     private Instant creadoEn;
+    
+    @Column(length = 254)
+    private String usuarioCorreo;
+
+    @OneToMany(mappedBy = "contacto", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("creadoEn ASC, id ASC")
+    private List<RespuestaContacto> respuestas = new ArrayList<>();
 
     protected Comentario() {
     }
@@ -48,5 +60,11 @@ public class Comentario {
     public String getComentario() { return comentario; }
     public boolean isVisible() { return visible; }
     public Instant getCreadoEn() { return creadoEn; }
+    public String getUsuarioCorreo() { return usuarioCorreo; }
+    public List<RespuestaContacto> getRespuestas() { return respuestas; }
     public void cambiarVisibilidad(boolean visible) { this.visible = visible; }
+    public void asociarUsuario(String correo) { this.usuarioCorreo = correo; }
+    public void responder(String autor, String mensaje) {
+        respuestas.add(new RespuestaContacto(this, autor, mensaje));
+    }
 }

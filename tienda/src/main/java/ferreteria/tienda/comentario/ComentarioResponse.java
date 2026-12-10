@@ -1,11 +1,16 @@
 package ferreteria.tienda.comentario;
 
 import java.time.Instant;
+import java.util.List;
 
 public record ComentarioResponse(
-        Long id, String nombre, String correo, String comentario, boolean visible, Instant creadoEn) {
+        Long id, String nombre, String correo, String comentario, boolean visible, Instant creadoEn,
+        boolean registrado, List<RespuestaResponse> respuestas) {
+
     public static ComentarioResponse desde(Comentario contacto) {
         return new ComentarioResponse(contacto.getId(), contacto.getNombre(), contacto.getCorreo(),
-                contacto.getComentario(), contacto.isVisible(), contacto.getCreadoEn());
+                contacto.getComentario(), contacto.isVisible(), contacto.getCreadoEn(),
+                contacto.getUsuarioCorreo() != null,
+                contacto.getRespuestas().stream().map(RespuestaResponse::desde).toList());
     }
 }
