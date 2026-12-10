@@ -27,6 +27,9 @@ public class Comentario {
     @Column(nullable = false, length = 254)
     private String correo;
 
+    @Column(nullable = false, length = 100)
+    private String titulo;
+
     @Column(nullable = false, length = 1000)
     private String comentario;
 
@@ -49,9 +52,10 @@ public class Comentario {
     protected Comentario() {
     }
 
-    public Comentario(String nombre, String correo, String comentario) {
+    public Comentario(String nombre, String correo, String titulo, String comentario) {
         this.nombre = nombre;
         this.correo = correo;
+        this.titulo = titulo;
         this.comentario = comentario;
         visible = true;
         creadoEn = Instant.now();
@@ -60,6 +64,7 @@ public class Comentario {
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
     public String getCorreo() { return correo; }
+    public String getTitulo() { return titulo; }
     public String getComentario() { return comentario; }
     public boolean isVisible() { return visible; }
     public boolean isArchivadoAdmin() { return archivadoAdmin; }

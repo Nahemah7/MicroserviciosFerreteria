@@ -30,7 +30,7 @@ public class ComentarioService {
     @Transactional
     public ComentarioResponse crear(ComentarioRequest request, String correoUsuario) {
         Comentario contacto = new Comentario(
-                request.nombre().trim(), correoUsuario.trim(), request.comentario().trim());
+                request.nombre().trim(), correoUsuario.trim(), request.titulo().trim(), request.comentario().trim());
         contacto.asociarUsuario(correoUsuario.trim());
         return ComentarioResponse.desde(comentarioRepository.save(contacto));
     }
